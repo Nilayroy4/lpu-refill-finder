@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="description" content="Explore the LPU campus and find a place to refill your bottle.">
+<title>LPU Refill · Campus water finder</title>
+<link rel="stylesheet" href="./style.css?v=about-credits-bold">
+<script>
+  const appSurface = new URLSearchParams(location.search);
+  if (appSurface.get("app") === "android") {
+    document.documentElement.classList.add("android-app");
+    if (appSurface.get("native") === "1") document.documentElement.classList.add("android-native");
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = "./android.css?v=hud-theme";
+    document.head.append(stylesheet);
+  }
+</script>
+<script src="./theme.js"></script>
+<script type="module" src="./app.js?v=android-guest-tabs"></script>
+<script type="module" src="./nav-notifications.js?v=android-guest-hud"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 2.5C9 7 5 10.9 5 15a7 7 0 0 0 14 0c0-4.1-4-8-7-12.5Z"/><path d="M8.5 15.5a3.5 3.5 0 0 0 2.5 3.3"/></symbol>
+<symbol id="cooler-condition-pin" viewBox="0 0 28 36">
+  <path fill="currentColor" stroke="#fff" stroke-width="1.2" d="M14 1a12.5 12.5 0 0 0-12.5 12.5C1.5 21 8.5 28 14 35c5.5-7 12.5-14 12.5-21.5A12.5 12.5 0 0 0 14 1Z"/>
+  <path fill="#fff" stroke="none" d="M14 6.5c-2.3 3.1-5.5 6.5-5.5 9.5a5.5 5.5 0 0 0 11 0c0-3-3.2-6.4-5.5-9.5Z"/>
+</symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 11-8 11S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--icon-fill,white)"/><circle cx="15" cy="17" r="2.5" fill="var(--icon-fill,white)"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+<symbol id="reset-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M20 9a8 8 0 1 0 .3 5m0-10v5h-5"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3Z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="request-clipboard" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 10h6m-6 4h6m-6 4h3"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></symbol>
+<symbol id="request-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3ZM12 9v5m0 3h.01"/></symbol>
+<symbol id="request-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="request-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="request-people" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M5.5 5.5a3 3 0 0 0 0 5.5m13-5.5a3 3 0 0 1 0 5.5M2 18v-1a4 4 0 0 1 3-4m17 5v-1a4 4 0 0 0-3-4"/></symbol>
+<symbol id="trust-shield" viewBox="0 0 24 24"><path d="M12 22c4-2 8-5 8-11V5l-8-3-8 3v6c0 6 4 9 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="student-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 10v6"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a3 3 0 0 0 4.2 4.2"/><path d="M9.9 5.2A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17.5 17.5 0 0 1-3.2 4.1"/><path d="M6.6 6.6C4 8.4 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.2-1"/></symbol>
+<symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+</svg>
+<header class="topbar" id="home">
+  <div class="nav-shell">
+    <a class="brand" href="#home"><span class="brand-icon"><svg><use href="#drop"/></svg></span><span>LPU<span class="brand-accent"> Refill</span><small>CAMPUS WATER FINDER</small></span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-home current" href="#home">Home</a>
+      <a class="nav-map" href="#explore">Map</a>
+      <a data-nav-page="about" href="#about">About</a>
+      <a data-nav-page="dashboard" href="#dashboard" hidden>Dashboard<span class="nav-notification" data-notification="dashboard" aria-hidden="true" hidden></span></a>
+      <a data-nav-page="requests" data-hide-for-admin href="#requests" hidden>Requests<span class="nav-notification" data-notification="requests" aria-hidden="true" hidden></span></a>
+    </nav>
+    <div class="nav-actions">
+      <div class="account-control">
+        <button class="outline" id="account-button" type="button" aria-haspopup="dialog">
+          <span id="account-button-label">Sign In</span>
+          <span class="account-avatar" id="account-avatar" hidden><span id="account-initials" aria-hidden="true"></span><img id="account-photo" alt="" referrerpolicy="no-referrer" hidden></span>
+        </button>
+        <div class="account-menu" id="account-menu" aria-label="Profile options" hidden>
+          <div class="account-menu-identity" id="account-menu-name"></div>
+          <a id="account-dashboard-link" href="#dashboard">My Dashboard</a>
+          <a id="account-settings-link" href="#profile">Account Settings</a>
+          <button id="account-logout" type="button">Sign Out</button>
+          <p id="account-menu-status" class="feedback-status" role="status" hidden></p>
+        </div>
+      </div>
+      <button class="outline" id="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A9 9 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/><path d="M18 3v4m-2-2h4"/></svg></button>
+    </div>
+  </div>
+</header>
+<aside id="preview-banner" class="preview-banner" role="region" aria-label="Portal preview mode" hidden>
+  <div class="preview-banner-inner">
+    <div class="preview-banner-info">
+      <span class="preview-banner-badge" id="preview-banner-badge">
+        <svg aria-hidden="true"><use id="preview-banner-icon" href="#student-cap"/></svg>
+        <strong id="preview-banner-title">Student Preview Mode</strong>
+      </span>
+      <span class="preview-banner-meta" id="preview-banner-meta">Read-only preview · Actions disabled · Admin session preserved</span>
+    </div>
+    <a class="preview-exit-btn" id="preview-exit-btn" href="/admin">
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+      <span>Exit Preview</span>
+    </a>
+  </div>
+</aside>
+<dialog id="account-dialog" class="account-dialog auth-dialog" aria-labelledby="account-title" closedby="any">
+  <div class="auth-card-head">
+    <div>
+      <h2 id="account-title">Welcome back</h2>
+      <p id="account-status" role="status">Sign in to your account.</p>
+    </div>
+    <button class="icon-button auth-close-btn" id="close-account" type="button" aria-label="Close sign in dialog"><svg><use href="#close"/></svg></button>
+  </div>
+  <p id="account-reason" class="account-notice" role="alert" hidden></p>
+  <form class="auth-form" id="auth-form" method="POST" action="./api/auth/login" novalidate>
+    <fieldset class="auth-role-fieldset">
+      <legend class="visually-hidden">Account type</legend>
+      <div class="auth-role-grid">
+        <label class="auth-role-card is-selected" data-role-card="student">
+          <input class="visually-hidden" type="radio" name="role" value="student" checked>
+          <span class="auth-role-icon" aria-hidden="true"><svg><use href="#student-cap"/></svg></span>
+          <span class="auth-role-name">Student</span>
+        </label>
+        <label class="auth-role-card" data-role-card="caretaker">
+          <input class="visually-hidden" type="radio" name="role" value="caretaker">
+          <span class="auth-role-icon" aria-hidden="true"><svg><use href="#wrench"/></svg></span>
+          <span class="auth-role-name">Caretaker</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="auth-field" id="auth-name-group" hidden>
+      <label for="auth-name">Full name</label>
+      <input id="auth-name" name="displayName" type="text" autocomplete="name" enterkeyhint="next" placeholder="Enter your full name" maxlength="60" disabled>
+    </div>
+
+    <div class="auth-field">
+      <label for="auth-identifier" id="auth-identifier-label">Registration number</label>
+      <input id="auth-identifier" name="identifier" type="text" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="Enter registration number" maxlength="24" autofocus required>
+    </div>
+
+    <div class="auth-field">
+      <label for="auth-password">Password</label>
+      <div class="auth-password-row">
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" enterkeyhint="done" placeholder="Enter password" maxlength="128" required>
+        <button class="auth-eye-btn" id="auth-toggle-password" type="button" aria-pressed="false" aria-label="Show password">
+          <svg class="icon-eye" aria-hidden="true"><use href="#eye"/></svg>
+          <svg class="icon-eye-off" aria-hidden="true" hidden><use href="#eye-off"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <p class="auth-form-message" id="auth-form-message" role="alert" aria-live="polite" hidden></p>
+
+    <button class="auth-submit-btn" id="auth-submit-btn" type="submit">
+      <span id="auth-submit-label">Sign in</span>
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+
+    <details class="auth-demo-caretakers" id="auth-demo-caretakers" hidden>
+      <summary>Demo caretaker credentials (4)</summary>
+      <div class="auth-demo-list" id="auth-demo-list"></div>
+    </details>
+
+    <p class="auth-switch-row" id="auth-switch-row">
+      <span id="auth-switch-prompt">Don't have an account?</span>
+      <button class="auth-switch-link" id="auth-mode-toggle" type="button">Sign up</button>
+    </p>
+  </form>
+  <div class="auth-divider" aria-hidden="true"></div>
+  <button class="auth-guest-btn" id="auth-guest-btn" type="button">
+    <span>Continue as guest</span>
+    <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
+  </button>
+</dialog>
+    <aside id="locations-sidebar" class="directory locations-sidebar" inert aria-hidden="true" aria-labelledby="directory-title">
+      <header class="card-head"><button id="close-locations" class="icon-button" aria-label="Close locations sidebar">×</button><div class="section-icon"><svg><use href="#drop"/></svg></div><div><h2 id="directory-title">Water coolers</h2><p id="total">Loading locations</p></div></header>
+      <div class="directory-tools">
+        <label class="search"><svg><use href="#search"/></svg><input id="search-box" type="search" placeholder="Search by name or area" aria-label="Search by name or area" autocomplete="off"></label>
+        <div class="filters" id="filters" aria-label="Filter by area"></div>
+      </div>
+      <div class="results-heading"><span id="results-count" role="status"></span><label><input id="verified-only" type="checkbox"> Verified only</label></div>
+      <div id="location-list" class="location-list"></div>
+      <div class="sample-note"><svg><use href="#info"/></svg><p><strong>Sample locations shown</strong><br>Check sample pins on campus before relying on them.</p></div>
+    </aside>
+<button id="sidebar-backdrop" class="sidebar-backdrop" inert aria-hidden="true" aria-label="Close locations sidebar"></button>
+<main class="shell">
+  <section class="intro hero-banner" id="hero-banner" aria-labelledby="hero-title">
+    <div class="hero-texture" aria-hidden="true"></div>
+    <div class="hero-texture-glow" aria-hidden="true"></div>
+    <div class="hero-shine" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><svg aria-hidden="true"><use href="#pin"/></svg><span>LOVELY PROFESSIONAL UNIVERSITY</span></p>
+      <h1 id="hero-title" class="hero-title">Find your next <span class="hero-highlight">refill.</span></h1>
+      <p class="hero-subtitle">Find a water cooler near your class, hostel, or study spot.</p>
+      <a class="hero-cta hero-map-link primary" href="#explore"><span>Explore the map</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="hero-stage" id="hero-stage">
+      <video
+        class="hero-video"
+        id="hero-video"
+        src="./hero-video.mp4"
+        poster="./hero-video-poster.webp"
+        width="900"
+        height="621"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        aria-label="Animated scene showing a confused Psyduck holding a map beside a traffic light and question marks"
+      ></video>
+      <canvas class="hero-video-canvas" id="hero-video-canvas" width="900" height="621" aria-hidden="true"></canvas>
+    </div>
+    <button type="button" class="hero-motion-btn" id="hero-motion-toggle" aria-label="Pause hero animation" title="Pause hero animation">
+      <span class="motion-icon-pause" aria-hidden="true">❚❚</span>
+      <span class="motion-icon-play" aria-hidden="true" hidden>▶</span>
+    </button>
+  </section>
+
+  <nav class="campus-subnav" id="campus-subnav" role="tablist" aria-label="Campus workspace sections">
+    <button class="subnav-tab" id="tab-map" type="button" role="tab" aria-selected="true" aria-controls="page-map" data-page="map">
+      <svg aria-hidden="true"><use href="#map"/></svg> Water cooler locations
+    </button>
+    <button class="subnav-tab" id="tab-caretaker" type="button" role="tab" aria-selected="false" aria-controls="page-caretaker" data-page="caretaker">
+      <svg aria-hidden="true"><use href="#wrench"/></svg> Caretaker
+      <span class="nav-notification" data-notification="caretaker" aria-hidden="true" hidden></span>
+    </button>
+    <button class="subnav-tab" id="tab-requests" type="button" role="tab" aria-selected="false" aria-controls="page-requests" data-page="requests" hidden>
+      <svg aria-hidden="true"><use href="#wrench"/></svg> Requests
+      <span class="nav-notification" data-notification="requests" aria-hidden="true" hidden></span>
+    </button>
+    <button class="subnav-tab" id="tab-feedback" type="button" role="tab" aria-selected="false" aria-controls="page-feedback" data-page="feedback">
+      <svg aria-hidden="true"><use href="#chat"/></svg> Feedback
+    </button>
+  </nav>
+
+  <!-- Page 1: Interactive 3D Campus Map & Water Cooler Locations -->
+  <section class="explore workspace-page" id="page-map" role="tabpanel" aria-labelledby="tab-map">
+    <div id="explore" aria-label="Explore campus water coolers">
+      <section class="map-card" aria-labelledby="map-title">
+        <header class="card-head">
+          <div class="section-icon"><svg><use href="#map"/></svg></div>
+          <div><h2 id="map-title">Campus map</h2><p>LPU · Phagwara</p></div>
+          <div class="map-head-actions">
+            <div class="map-route-actions">
+              <button class="outline dir-toggle" id="open-locations" type="button" aria-controls="locations-sidebar" aria-expanded="false">☰ Cooler list</button>
+              <button class="outline dir-toggle" id="nearest-route" type="button"><svg aria-hidden="true"><use href="#route"/></svg> Nearest cooler</button>
+            </div>
+            <div class="switch" aria-label="Map view"><button id="mode-2d" type="button" aria-pressed="false">2D</button><button id="mode-3d" class="active" type="button" aria-pressed="true">3D</button></div>
+          </div>
+        </header>
+        <div class="viewport" id="viewport" aria-label="Interactive campus map">
+          <canvas id="campus" aria-hidden="true"></canvas>
+          <img id="overview" src="./maps/campus-overview.webp" alt="" draggable="false">
+          <div id="overview-tint" aria-hidden="true"></div>
+          <svg id="direction-line" aria-hidden="true"></svg>
+          <div id="markers" aria-label="Map pins"></div>
+          <div class="map-tag"><span></span> <span id="map-status" role="status">Loading 3D campus</span></div>
+          <div class="map-tools" aria-label="Map controls">
+            <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+            <button type="button" id="reset" aria-label="Reset map" title="Reset map"><svg><use href="#reset-icon"/></svg></button>
+            <button type="button" id="orbit-button" aria-label="Pause auto-rotate" aria-pressed="true" title="Pause auto-rotate"><svg><use href="#orbit"/></svg></button>
+            <button type="button" id="lighting-preset" aria-label="Lighting mood: Day, Sunset, Night" title="Lighting mood (Day / Sunset / Night)"><img class="lighting-preset-icon" src="./lighting-icon.png" alt=""><span class="lighting-preset-emoji" hidden aria-hidden="true">☀️</span></button>
+          </div>
+          <button type="button" id="weather-overlay" class="weather-hud" title="LPU Phagwara weather · Click to sync live environment" aria-live="polite">
+            <span class="weather-icon" id="weather-icon" aria-hidden="true">🌤️</span>
+            <span class="weather-metrics">
+              <strong id="weather-temp">--°C</strong>
+              <small id="weather-humidity">--% RH</small>
+            </span>
+            <span class="weather-meta">
+              <span id="weather-cond">Syncing</span>
+              <span class="weather-badge" id="weather-badge">LIVE</span>
+            </span>
+          </button>
+          <button type="button" id="compass-reset" class="compass" aria-label="Reset map direction to North" title="Reset direction to North">N<span id="north">▲</span></button>
+          <div id="map-hint" hidden></div>
+          <aside id="map-popup" class="map-popup" aria-label="Selected cooler" hidden></aside>
+        </div>
+        <footer class="map-footer">
+          <span id="map-help">Drag to rotate · Pinch or scroll to zoom</span>
+          <details class="map-legend">
+            <summary>Cooler status</summary>
+            <ul id="cooler-status-legend" aria-label="Cooler pin colors"></ul>
+          </details>
+        </footer>
+      </section>
+    </div>
+  </section>
+
+  <section class="workspace-page page-panel" id="page-caretaker" role="tabpanel" aria-labelledby="tab-caretaker" hidden>
+    <div class="page-intro">
+      <p class="page-eyebrow">CAMPUS OPERATIONS / MAINTENANCE</p>
+      <h2 class="ct-title" id="caretaker-title">Caretaker <span>Dashboard.</span></h2>
+      <p class="page-sub" id="ct-dashboard-copy">Review cooler conditions and report issues across campus.</p>
+    </div>
+
+    <div class="ct-kpis">
+      <div class="ct-kpi"><span class="ct-kpi-label">WATER COOLERS</span><strong id="ct-total">18</strong><small id="ct-total-sub">18 mapped locations</small></div>
+      <div class="ct-kpi"><span class="ct-kpi-label">WORKING</span><strong id="ct-working" class="is-green">18</strong><small>Operational units</small></div>
+      <div class="ct-kpi"><span class="ct-kpi-label">FAULTY</span><strong id="ct-faulty" class="is-red">00</strong><small>Need repair</small></div>
+      <div class="ct-kpi"><span class="ct-kpi-label">CROWDED</span><strong id="ct-crowded" class="is-blue">00</strong><small>High queue locations</small></div>
+    </div>
+
+    <div class="ct-health-box">
+      <div class="ct-health-head"><span>OVERALL NETWORK HEALTH</span><strong id="ct-health-pct">100%</strong></div>
+      <div class="ct-health-track"><div id="ct-health-fill" class="ct-health-fill" style="width:100%"></div></div>
+      <p>Percentage of water coolers not marked out of order. Warm-water units are counted as operational.</p>
+    </div>
+
+    <section class="ct-register-box" aria-labelledby="community-title">
+      <div class="ct-section-head">
+        <div>
+          <h3 id="community-title">Community reports</h3>
+          <p>Report an issue or vote on another student’s report. Confirmation needs 3 distinct approvals and 3 net points within 60 minutes. Disapprovals subtract points.</p>
+        </div>
+      </div>
+      <p class="feedback-status" id="community-report-status" role="status"></p>
+      <p id="community-vote-notice" class="request-priority high" role="status" hidden></p>
+      <p class="feedback-status" id="community-vote-status" role="status"></p>
+      <div class="request-list" id="community-report-list"></div>
+    </section>
+
+    <section class="ct-register-box" aria-labelledby="register-title">
+      <div class="ct-section-head">
+        <div>
+          <h3 id="register-title">Register cooler condition</h3>
+          <p id="ct-register-copy">Choose a cooler and report the condition you observed.</p>
+        </div>
+        <span class="ct-tag register">CONDITION REGISTRY</span>
+      </div>
+      <form id="condition-form" class="ct-register-form">
+        <label class="field">Water cooler location
+          <select id="condition-location" name="locationId" required></select>
+        </label>
+        <label class="field">Condition status
+          <select name="status" required>
+            <option value="working">Working (Chilled)</option>
+            <option value="warm">Warm / Slow flow</option>
+            <option value="faulty">Out of order</option>
+            <option value="crowded">Crowded queue</option>
+          </select>
+        </label>
+        <label class="field ct-note-field"><span id="ct-note-label">Observation</span> <span class="optional-tag">(optional)</span>
+          <input name="note" type="text" maxlength="200" placeholder="e.g. Water was warm at lunchtime">
+        </label>
+        <div class="ct-register-actions">
+          <button type="submit" class="primary">Register report</button>
+          <p id="condition-form-status" class="feedback-status" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="ct-feed-section" aria-labelledby="ct-faulty-title">
+      <div class="ct-section-head">
+        <div><h3 id="ct-faulty-title">Out-of-order coolers</h3><p>Equipment fault and repair feed.</p></div>
+        <span class="ct-tag faulty">REPAIR FEED</span>
+      </div>
+      <div id="ct-faulty-list" class="ct-grid"></div>
+    </section>
+
+    <section class="ct-feed-section" aria-labelledby="ct-warm-title">
+      <div class="ct-section-head">
+        <div><h3 id="ct-warm-title">Warm water / slow flow</h3><p>Operational coolers requiring inspection.</p></div>
+        <span class="ct-tag warm">INSPECTION</span>
+      </div>
+      <div id="ct-warm-list" class="ct-grid"></div>
+    </section>
+
+    <section class="ct-feed-section" aria-labelledby="ct-crowded-title">
+      <div class="ct-section-head">
+        <div><h3 id="ct-crowded-title">Crowded queue alerts</h3><p>High-traffic coolers during peak break times.</p></div>
+        <span class="ct-tag crowded">QUEUE FEED</span>
+      </div>
+      <div id="ct-crowded-list" class="ct-grid"></div>
+    </section>
+
+    <section class="ct-feed-section" aria-labelledby="ct-all-title">
+      <div class="ct-section-head">
+        <div><h3 id="ct-all-title">All registered coolers</h3><p id="ct-registry-copy">Current conditions for the campus cooler directory.</p></div>
+        <span class="ct-tag register">REGISTRY</span>
+      </div>
+      <div id="ct-registry-list" class="ct-registry-list"></div>
+    </section>
+  </section>
+
+  <section class="workspace-page page-panel" id="page-requests" role="tabpanel" aria-labelledby="tab-requests" hidden>
+    <div class="page-intro">
+      <p class="page-eyebrow">Campus operations / Maintenance</p>
+      <h2 class="ct-title">Maintenance <span>Requests.</span></h2>
+      <p class="page-sub">Review and resolve reported water cooler issues.</p>
+    </div>
+    <div class="ct-kpis request-kpis">
+      <div class="ct-kpi"><span class="ct-kpi-label">Pending</span><strong class="request-pending" id="requests-pending">00</strong></div>
+      <div class="ct-kpi"><span class="ct-kpi-label">In progress</span><strong class="is-blue" id="requests-in-progress">00</strong></div>
+      <div class="ct-kpi"><span class="ct-kpi-label">Resolved</span><strong class="is-green" id="requests-resolved">00</strong></div>
+    </div>
+    <div class="request-toolbar">
+      <div class="request-filters" role="group" aria-label="Filter maintenance requests">
+        <button type="button" data-request-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-request-filter="pending" aria-pressed="false">Pending</button>
+        <button type="button" data-request-filter="in-progress" aria-pressed="false">In progress</button>
+        <button type="button" data-request-filter="resolved" aria-pressed="false">Resolved</button>
+        <button type="button" data-request-filter="incident-pending" aria-pressed="false">Pending incidents</button>
+        <button type="button" data-request-filter="incident-confirmed" aria-pressed="false">Confirmed incidents</button>
+        <button type="button" data-request-filter="incident-disputed" aria-pressed="false">Disputed incidents</button>
+      </div>
+      <button class="outline request-button" id="requests-refresh" type="button">Refresh</button>
+    </div>
+    <p class="feedback-status" id="requests-status" role="status"></p>
+    <div class="request-list" id="requests-list"></div>
+  </section>
+
+  <!-- Feedback Section -->
+  <section class="workspace-page page-panel" id="page-feedback" role="tabpanel" aria-labelledby="tab-feedback" hidden>
+    <div class="page-intro">
+      <p class="page-eyebrow">STUDENT EXPERIENCE / FEEDBACK</p>
+      <h2 class="ct-title">Help us make <span class="brand-accent">LPU Refill</span> better.</h2>
+      <p class="page-sub">Tell us whether LPU Refill makes it easier to find a working water cooler on campus.</p>
+    </div>
+
+    <div class="feedback-card">
+      <div class="feedback-form-pane">
+        <form id="feedback-form" class="feedback-form" novalidate>
+          <div class="feedback-top-band">
+            <header class="card-head feedback-head">
+              <div class="section-icon"><svg><use href="#chat"/></svg></div>
+              <h3>Share your feedback</h3>
+            </header>
+            <div class="field feedback-q1">1. How useful is LPU Refill?
+              <div class="rating-group" role="group" aria-label="Rating out of 5 stars">
+                <button type="button" data-rating="1" aria-pressed="false" aria-label="1 star">★</button>
+                <button type="button" data-rating="2" aria-pressed="false" aria-label="2 stars">★</button>
+                <button type="button" data-rating="3" aria-pressed="false" aria-label="3 stars">★</button>
+                <button type="button" data-rating="4" aria-pressed="false" aria-label="4 stars">★</button>
+                <button type="button" data-rating="5" aria-pressed="true" aria-label="5 stars">★</button>
+              </div>
+            </div>
+            <div class="feedback-q2-label" id="feedback-helped-label">2. Did it help you find a suitable water cooler?</div>
+            <figure class="feedback-art" aria-hidden="true">
+              <img src="./feedback-illustration.webp" width="880" height="602" alt="" loading="lazy" decoding="async">
+            </figure>
+            <div class="choice-group feedback-q2-choices" role="group" aria-labelledby="feedback-helped-label">
+              <button type="button" data-helped="Yes" aria-pressed="true">Yes</button>
+              <button type="button" data-helped="Partly" aria-pressed="false">Partly</button>
+              <button type="button" data-helped="Not yet" aria-pressed="false">Not yet</button>
+            </div>
+          </div>
+          <label class="field">3. Topic or issue experienced
+            <select name="category">
+              <option value="Missing water cooler">Missing water cooler</option>
+              <option value="Incorrect pin / floor">Incorrect pin / floor</option>
+              <option value="Warm or faulty cooler">Warm or faulty cooler</option>
+              <option value="Map & UI improvement">Map &amp; UI improvement</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="field">4. Name or Block <span class="optional-tag">(optional)</span>
+            <input name="author" type="text" maxlength="60" placeholder="e.g. Aarav · Block 34">
+          </label>
+          <label class="field">5. Additional comments or suggestions
+            <textarea name="message" required maxlength="500" rows="3" placeholder="Tell us what worked well or what we should improve..."></textarea>
+            <span class="char-count" id="feedback-char-count">0 / 500</span>
+          </label>
+          <div class="feedback-actions">
+            <button type="submit" class="primary">Submit feedback</button>
+            <p id="feedback-status" class="feedback-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+      <div class="feedback-list-pane" aria-labelledby="recent-feedback-title">
+        <div class="feedback-list-head">
+          <h3 id="recent-feedback-title">Community opinions</h3>
+          <span id="feedback-count" class="feedback-count">0 submissions</span>
+        </div>
+        <div id="feedback-list" class="feedback-list"></div>
+      </div>
+    </div>
+  </section>
+  <section class="workspace-page page-panel account-panel" id="page-about" aria-labelledby="about-title" hidden>
+    <div class="about-layout">
+      <div class="about-content">
+        <div class="about-intro">
+          <h2 class="about-title" id="about-title">About <span>LPU Refill</span></h2>
+          <p class="about-lead">A student-driven platform to help the LPU community find, report, and maintain water cooler information across campus.</p>
+        </div>
+        <div class="about-features">
+          <article class="about-feature-card">
+            <span class="about-feature-icon" aria-hidden="true"><svg><use href="#pin"/></svg></span>
+            <h3>Find Coolers</h3>
+            <p>Locate nearby water coolers on campus.</p>
+          </article>
+          <article class="about-feature-card">
+            <span class="about-feature-icon" aria-hidden="true"><svg><use href="#request-people"/></svg></span>
+            <h3>Report &amp; Update</h3>
+            <p>Report issues and share real-time status.</p>
+          </article>
+          <article class="about-feature-card">
+            <span class="about-feature-icon" aria-hidden="true"><svg><use href="#trust-shield"/></svg></span>
+            <h3>Verified &amp; Reliable</h3>
+            <p>Caretaker-verified updates for higher accuracy.</p>
+          </article>
+        </div>
+        <div class="about-actions">
+          <a class="primary about-cta" href="#explore"><span>Explore the map</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="outline about-secondary" id="about-how-btn" type="button"><svg aria-hidden="true"><use href="#info"/></svg><span>How it works</span></button>
+        </div>
+        <p class="about-credits">
+          <span class="about-credits-primary">Created &amp; Developed by Nilay Roy</span>
+          <span class="about-credits-secondary">In collaboration with Albert Pebam</span>
+        </p>
+      </div>
+      <figure class="about-visual">
+        <img src="./about-characters.webp?v=final-png" width="1052" height="1257" alt="Two suited anime-style characters from LPU Refill artwork, one reaching toward the viewer while the other gives a peace sign" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
+  <dialog class="account-dialog about-dialog" id="how-it-works-dialog" aria-labelledby="how-it-works-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="how-it-works-title">How LPU Refill works</h2>
+        <p>From finding a nearby cooler to caretaker verification.</p>
+      </div>
+      <button class="icon-button" id="close-how-it-works" type="button" aria-label="Close how it works"><svg><use href="#close"/></svg></button>
+    </div>
+    <ol class="about-steps">
+      <li><strong>Find Coolers:</strong> Explore the interactive 3D or 2D campus map, filter by area, and get walking directions to the nearest cooler.</li>
+      <li><strong>Report &amp; Update:</strong> Sign in with Google to report out-of-order, warm, or crowded coolers and vote on community reports.</li>
+      <li><strong>Verified &amp; Reliable:</strong> Campus caretakers review requests, inspect units, and publish verified working statuses.</li>
+    </ol>
+    <div class="account-card-actions">
+      <a class="primary" href="#explore" id="how-it-works-explore">Explore the map<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
+  <section class="workspace-page page-panel account-panel" id="page-dashboard" aria-labelledby="dashboard-title" hidden>
+    <div class="page-intro">
+      <h2 class="ct-title" id="dashboard-title">My <span>Dashboard</span></h2>
+      <p class="page-sub" id="dashboard-welcome"></p>
+    </div>
+    <section class="account-card trust-notices-card" id="student-trust-notices-card" aria-labelledby="trust-notices-title" hidden>
+      <div class="request-toolbar trust-notices-head">
+        <div>
+          <h3 id="trust-notices-title">Trust score review notices</h3>
+          <p class="page-sub">Updates and explanations from campus administrators.</p>
+        </div>
+        <button class="outline request-button" id="trust-notices-read" type="button" hidden>Mark as read</button>
+      </div>
+      <ul class="trust-notices-list" id="dashboard-trust-notices"></ul>
+    </section>
+    <section class="request-list" aria-labelledby="my-reports-title">
+      <div class="request-toolbar">
+        <h3 id="my-reports-title">My reports</h3>
+        <button class="outline request-button" id="my-reports-refresh" type="button">Refresh reports</button>
+      </div>
+      <p class="feedback-status" id="my-reports-status" role="status"></p>
+      <div class="request-list" id="my-reports-list"></div>
+    </section>
+    <div class="account-card">
+      <h3>Water coolers</h3>
+      <p>Choose a cooler on the map to report an issue or confirm its location.</p>
+      <div class="account-card-actions"><a class="primary" href="#explore">Open the map</a><a class="outline" href="#feedback">Share feedback</a></div>
+    </div>
+  </section>
+  <section class="workspace-page page-panel account-panel" id="page-profile" aria-labelledby="profile-title" hidden>
+    <div class="page-intro"><h2 class="ct-title" id="profile-title">Account <span>Settings</span></h2></div>
+    <div class="account-card">
+      <dl class="profile-details">
+        <div><dt>Name</dt><dd id="profile-name"></dd></div>
+        <div><dt id="profile-id-label">Registration / ID</dt><dd id="profile-email"></dd></div>
+        <div><dt>Campus role</dt><dd id="profile-role"></dd></div>
+        <div class="profile-trust-row" id="profile-credibility-row" hidden>
+          <dt id="profile-trust-label">Trust score</dt>
+          <dd class="profile-trust">
+            <div class="profile-trust-meter" id="profile-trust-meter" role="meter" aria-labelledby="profile-trust-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="profile-trust-fill" id="profile-trust-fill"></span>
+            </div>
+            <span class="profile-trust-value" aria-hidden="true"><strong id="profile-trust-score"></strong><span>/100</span></span>
+            <span class="profile-trust-status">
+              <span class="profile-trust-badge"><svg aria-hidden="true"><use href="#trust-shield"/></svg><span id="profile-trust-classification"></span></span>
+            </span>
+          </dd>
+        </div>
+      </dl>
+      <div class="profile-notices" id="profile-trust-notices-wrap" hidden>
+        <h3>Recent review updates</h3>
+        <ul class="trust-notices-list" id="profile-trust-notices"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="page-footer shell"><span class="page-footer-brand"><svg aria-hidden="true"><use href="#drop"/></svg> LPU Refill</span><span class="page-footer-note"><svg aria-hidden="true"><use href="#info"/></svg> Note: The 3D map is a simplified representation and may not be 100% accurate to the actual campus layout.</span><span class="page-footer-org">Lovely Professional University · Phagwara, Punjab</span></footer>
+<dialog class="account-dialog" id="report-dialog" aria-labelledby="report-title">
+  <div class="dialog-head">
+    <div><h2 id="report-title">Report a cooler issue</h2><p id="report-cooler"></p></div>
+    <button class="icon-button" id="close-report" type="button" aria-label="Close report"><svg><use href="#close"/></svg></button>
+  </div>
+  <form class="cooler-report-form" id="cooler-report-form">
+    <label class="field">What’s wrong?
+      <select name="category"><option>Out of order</option><option>Warm or slow water</option><option>Crowded queue</option><option>Other cooler issue</option></select>
+    </label>
+    <label class="field">Details<textarea name="message" rows="3" minlength="3" maxlength="500" required></textarea></label>
+    <div class="account-card-actions"><button class="primary" type="submit">Submit report</button><p class="feedback-status" data-report-status role="status"></p></div>
+  </form>
+</dialog>
+<dialog id="editor" aria-labelledby="editor-title">
+  <div class="dialog-head"><div><h2 id="editor-title">Manage locations</h2><p>Edits are saved in this browser. Export the JSON to share or publish them.</p></div><button class="icon-button" id="close-editor" type="button" aria-label="Close manager"><svg><use href="#close"/></svg></button></div>
+  <label class="field">Choose a location<select id="edit-choice"></select></label>
+  <form id="edit-form">
+    <label class="field">Cooler name<input name="name" required maxlength="80" placeholder="e.g. Block 34 water cooler"></label>
+    <div class="form-grid">
+      <label class="field">Area<select name="area" required></select></label>
+      <label class="field">Map coordinate X<input name="x" required type="number" step="any" min="-676" max="676"></label>
+      <label class="field">Map coordinate Z<input name="z" required type="number" step="any" min="-800" max="800"></label>
+    </div>
+    <label class="field">Landmark or floor<textarea name="notes" maxlength="240" placeholder="e.g. Ground floor beside the main stairs"></textarea></label>
+    <div class="form-line"><label><input type="checkbox" name="verified"> Verified on campus</label><button id="pick-point" type="button" class="outline">Pick on map</button></div>
+    <div class="form-line"><button class="primary" type="submit">Save location</button><button id="delete-location" class="text-button" type="button">Delete location</button></div>
+  </form>
+  <div class="data-tools"><button id="export" class="outline" type="button">Export JSON</button><button id="import" class="outline" type="button">Import JSON</button><input type="file" id="import-file" accept=".json,application/json" hidden></div>
+  <p id="editor-status" class="editor-status" role="status"></p>
+</dialog>
+<script src="./sidebar.js"></script>
+<script type="module" src="./caretaker.js?v=android-guest-hud"></script>
+<script type="module" src="./feedback.js?v=android-guest-hud"></script>
+</body>
+</html>

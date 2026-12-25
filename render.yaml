@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: lpu-refill-finder
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      # Optional: attach a persistent disk on a paid plan and set DATA_DIR=/var/data
+      # Optional: add FIREBASE_PROJECT_ID, FIREBASE_WEB_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_WEB_APP_ID in Render Environment if enabling Google Sign-In

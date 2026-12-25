@@ -1,0 +1,164 @@
+[
+  {
+    "id": "block-25-f2",
+    "name": "Block 25 · Floor 2",
+    "area": "Academic",
+    "x": -200,
+    "z": -2,
+    "notes": "Water cooler on the 2nd floor of Block 25.",
+    "verified": true
+  },
+  {
+    "id": "block-25-f4",
+    "name": "Block 25 · Floor 4",
+    "area": "Academic",
+    "x": -198,
+    "z": 16,
+    "notes": "Water cooler on the 4th floor of Block 25.",
+    "verified": true
+  },
+  {
+    "id": "block-26-f2",
+    "name": "Block 26 · Floor 2",
+    "area": "Academic",
+    "x": -163,
+    "z": -2,
+    "notes": "Water cooler on the 2nd floor of Block 26.",
+    "verified": true
+  },
+  {
+    "id": "block-26-f4",
+    "name": "Block 26 · Floor 4",
+    "area": "Academic",
+    "x": -161,
+    "z": 16,
+    "notes": "Water cooler on the 4th floor of Block 26.",
+    "verified": true
+  },
+  {
+    "id": "block-27-f2",
+    "name": "Block 27 · Floor 2",
+    "area": "Academic",
+    "x": -124,
+    "z": -2,
+    "notes": "Water cooler on the 2nd floor of Block 27.",
+    "verified": true
+  },
+  {
+    "id": "block-27-f4",
+    "name": "Block 27 · Floor 4",
+    "area": "Academic",
+    "x": -122,
+    "z": 16,
+    "notes": "Water cooler on the 4th floor of Block 27.",
+    "verified": true
+  },
+  {
+    "id": "block-28-f2",
+    "name": "Block 28 · Floor 2",
+    "area": "Academic",
+    "x": -85,
+    "z": -2,
+    "notes": "Water cooler on the 2nd floor of Block 28.",
+    "verified": true
+  },
+  {
+    "id": "block-28-f4",
+    "name": "Block 28 · Floor 4",
+    "area": "Academic",
+    "x": -83,
+    "z": 16,
+    "notes": "Water cooler on the 4th floor of Block 28.",
+    "verified": true
+  },
+  {
+    "id": "block-33-f2",
+    "name": "Block 33 · Floor 2",
+    "area": "Academic",
+    "x": -1,
+    "z": 98,
+    "notes": "Water cooler on the 2nd floor of Block 33.",
+    "verified": true
+  },
+  {
+    "id": "block-34-f2",
+    "name": "Block 34 · Floor 2",
+    "area": "Academic",
+    "x": -1,
+    "z": 133,
+    "notes": "Water cooler on the 2nd floor of Block 34.",
+    "verified": true
+  },
+  {
+    "id": "block-38-f2",
+    "name": "Block 38 · Floor 2",
+    "area": "Academic",
+    "x": -115,
+    "z": 56,
+    "notes": "Water cooler on the 2nd floor of Block 38.",
+    "verified": true
+  },
+  {
+    "id": "block-38-f4",
+    "name": "Block 38 · Floor 4",
+    "area": "Academic",
+    "x": -123,
+    "z": 62,
+    "notes": "Water cooler on the 4th floor of Block 38.",
+    "verified": true
+  },
+  {
+    "id": "block-38-f6",
+    "name": "Block 38 · Floor 6",
+    "area": "Academic",
+    "x": -130,
+    "z": 67,
+    "notes": "Water cooler on the 6th floor of Block 38.",
+    "verified": true
+  },
+  {
+    "id": "block-38-f8",
+    "name": "Block 38 · Floor 8",
+    "area": "Academic",
+    "x": -138,
+    "z": 73,
+    "notes": "Water cooler on the 8th floor of Block 38.",
+    "verified": true
+  },
+  {
+    "id": "sports-complex-cooler",
+    "name": "Sports complex water cooler",
+    "area": "Sports",
+    "x": -251,
+    "z": 154,
+    "notes": "Water cooler near the southeast corner of the Sports Complex.",
+    "verified": true
+  },
+  {
+    "id": "sports-ground-cooler",
+    "name": "Sports ground water cooler",
+    "area": "Sports",
+    "x": -243,
+    "z": 392,
+    "notes": "Water cooler beside the sports ground along the west campus road.",
+    "verified": true
+  },
+  {
+    "id": "unimall-cooler",
+    "name": "Unimall water cooler",
+    "area": "Common areas",
+    "x": 8,
+    "z": -341,
+    "notes": "Water cooler at Unimall (east wing).",
+    "verified": true
+  },
+  {
+    "id": "west-avenue-cooler",
+    "name": "West avenue road cooler",
+    "area": "Common areas",
+    "x": -356,
+    "z": 118,
+    "notes": "Outdoor water cooler station along the west campus avenue near the sports courts.",
+    "verified": true
+  }
+]

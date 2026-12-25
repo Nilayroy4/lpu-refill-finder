@@ -1,0 +1,38 @@
+import groovy.json.JsonOutput
+
+plugins {
+    id "com.android.application"
+}
+
+def configuredUrl = providers.gradleProperty("refillUrl").getOrElse("")
+
+android {
+    namespace "in.lpu.refill"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "in.lpu.refill"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        debug {
+            buildConfigField "String", "REFILL_URL", JsonOutput.toJson(configuredUrl ?: "http://127.0.0.1:8000")
+        }
+        release {
+            buildConfigField "String", "REFILL_URL", JsonOutput.toJson(configuredUrl)
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stillwater · Koi motion playground</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070c11;color:#e4e9e7;font:14px system-ui}main{display:grid;grid-template-columns:minmax(0,1fr) 280px;height:100dvh}canvas{width:100%;height:100%;min-height:0;background:#070c11}aside{background:#161a1d;overflow:auto;padding:16px}h1{font:24px Georgia;margin:0 0 14px}button,select,input[type=number]{padding:6px;background:#272c30;color:inherit;border:1px solid #4b514f;border-radius:5px}label{display:block;margin:9px 0}input[type=range]{width:100%}button{cursor:pointer}fieldset{margin:14px 0;border:1px solid #494f50}output{float:right;color:#b8c7bb}@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:55dvh 45dvh}}
+</style></head><body><main><canvas aria-label="Koi simulation"></canvas><aside><h1>Koi motion playground</h1>
+<label>Test <select id="scenario"></select></label><label>Seed <input id="seed" type="number" value="938207"></label>
+<button id="play">Pause</button> <button id="restart">Restart</button> <button id="step">Step 1/60 s</button>
+<label>Playback <select id="rate"><option>.25</option><option>.5</option><option selected>1</option><option>2</option></select> ×</label>
+<label><input type="checkbox" id="overlay" checked> Motion guides and trails</label>
+<fieldset id="parameters"><legend>Motion parameters</legend></fieldset>
+</aside></main><script type="module" src="./koi-lab.js"></script></body></html>

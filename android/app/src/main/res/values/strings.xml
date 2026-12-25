@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LPU Refill</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_about">About</string>
+    <string name="load_error">The campus server could not be reached. Check your connection and try again.</string>
+    <string name="config_error">This build needs the campus server’s HTTPS address.</string>
+    <string name="version_error">The campus server needs an update to support this Android app.</string>
+    <string name="retry">Try again</string>
+    <string name="loading">Loading campus map</string>
+</resources>

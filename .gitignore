@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+accounts.json
+feedback.json
+conditions.json
+*.tmp
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+public/maps/*.before-*.glb
+public/maps/*.runtime-before-*.glb.gz
+public/maps/*.bak
+dist/maps/*.bak
+.DS_Store
+Thumbs.db

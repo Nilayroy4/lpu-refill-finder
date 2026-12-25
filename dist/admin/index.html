@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#090a0e">
+<title>Admin Console · LPU Refill</title>
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css?v=admin-console">
+<script type="module" src="/admin/console.js?v=admin-console"></script>
+</head>
+<body class="admin-console-body">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2.5C9 7 5 10.9 5 15a7 7 0 0 0 14 0c0-4.1-4-8-7-12.5Z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/></symbol>
+  <symbol id="clipboard" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 10h6m-6 4h6m-6 4h3"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></symbol>
+  <symbol id="wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></symbol>
+  <symbol id="student-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 10v6"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></symbol>
+  <symbol id="audit" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3ZM12 9v5m0 3h.01"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="adm-shell">
+  <header class="adm-topbar">
+    <div class="adm-topbar-left">
+      <button class="adm-menu-toggle" id="adm-sidebar-toggle" type="button" aria-label="Toggle admin navigation" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#menu"/></svg>
+      </button>
+      <a class="adm-brand" href="/admin">
+        <svg class="adm-brand-icon" aria-hidden="true"><use href="#drop"/></svg>
+        <strong>LPU Refill</strong>
+        <span class="adm-brand-slash">/ Admin</span>
+      </a>
+    </div>
+    <div class="adm-topbar-right">
+      <button class="outline adm-theme-btn" id="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A9 9 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/><path d="M18 3v4m-2-2h4"/></svg>
+      </button>
+      <button class="adm-icon-btn" id="adm-bell-btn" type="button" aria-label="View pending requests">
+        <svg aria-hidden="true"><use href="#bell"/></svg>
+        <span class="adm-bell-dot" id="adm-bell-dot" hidden></span>
+      </button>
+      <div class="adm-profile-wrap">
+        <button class="adm-avatar-btn" id="adm-avatar-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Administrator account menu">
+          <svg aria-hidden="true"><use href="#shield"/></svg>
+        </button>
+        <div class="adm-profile-menu" id="adm-profile-menu" role="menu" hidden>
+          <div class="adm-profile-meta">
+            <strong id="adm-profile-name">Campus Administrator</strong>
+            <span id="adm-profile-id">ADM-LPU-01</span>
+          </div>
+          <a role="menuitem" href="/">Open Public Site ↗</a>
+          <button role="menuitem" id="adm-signout-btn" type="button">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="adm-layout">
+    <aside class="adm-sidebar" id="adm-sidebar" aria-label="Admin console navigation">
+      <div class="adm-nav-group">
+        <p class="adm-nav-heading">MANAGE</p>
+        <nav aria-label="Admin management sections">
+          <button class="adm-nav-item is-active" type="button" data-adm-view="overview" aria-current="page">
+            <svg aria-hidden="true"><use href="#grid"/></svg><span>Overview</span>
+          </button>
+          <button class="adm-nav-item" type="button" data-adm-view="map">
+            <svg aria-hidden="true"><use href="#map"/></svg><span>Campus map</span>
+          </button>
+          <button class="adm-nav-item" type="button" data-adm-view="coolers">
+            <svg aria-hidden="true"><use href="#drop"/></svg><span>Coolers</span>
+          </button>
+          <button class="adm-nav-item" type="button" data-adm-view="requests">
+            <svg aria-hidden="true"><use href="#clipboard"/></svg><span>Requests</span>
+            <span class="adm-nav-count" id="adm-nav-req-count" hidden>0</span>
+          </button>
+          <button class="adm-nav-item" type="button" data-adm-view="caretakers">
+            <svg aria-hidden="true"><use href="#wrench"/></svg><span>Caretakers</span>
+          </button>
+          <button class="adm-nav-item" type="button" data-adm-view="students">
+            <svg aria-hidden="true"><use href="#student-cap"/></svg><span>Students</span>
+          </button>
+          <button class="adm-nav-item" type="button" data-adm-view="feedback">
+            <svg aria-hidden="true"><use href="#chat"/></svg><span>Feedback</span>
+          </button>
+          <button class="adm-nav-item" type="button" data-adm-view="audit">
+            <svg aria-hidden="true"><use href="#audit"/></svg><span>Audit logs</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="adm-nav-divider" aria-hidden="true"></div>
+
+      <div class="adm-nav-group">
+        <p class="adm-nav-heading">PORTALS</p>
+        <nav aria-label="Role portals">
+          <a class="adm-nav-item adm-portal-student" href="/admin/preview/student">
+            <svg aria-hidden="true"><use href="#student-cap"/></svg><span>Student</span>
+          </a>
+          <a class="adm-nav-item adm-portal-caretaker" href="/admin/preview/caretaker">
+            <svg aria-hidden="true"><use href="#wrench"/></svg><span>Caretaker</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="adm-sidebar-foot">
+        <span class="adm-demo-pill"><span class="adm-dot-green" aria-hidden="true"></span> Demo mode</span>
+      </div>
+    </aside>
+
+    <main class="adm-main" id="adm-main" tabindex="-1">
+      <p class="adm-toast" id="adm-toast" role="status" aria-live="polite" hidden></p>
+
+      <!-- Overview / Dashboard -->
+      <section class="adm-view" id="view-overview" aria-labelledby="adm-overview-title">
+        <div class="adm-page-head">
+          <h1 id="adm-overview-title">Dashboard</h1>
+          <span class="adm-head-sub">Admin console</span>
+        </div>
+
+        <div class="adm-kpis">
+          <button class="adm-kpi-card" type="button" data-jump-view="coolers">
+            <span class="adm-kpi-icon is-blue" aria-hidden="true"><svg><use href="#drop"/></svg></span>
+            <strong id="kpi-coolers">0</strong>
+            <span>Coolers</span>
+          </button>
+          <button class="adm-kpi-card" type="button" data-jump-view="coolers">
+            <span class="adm-kpi-icon is-amber" aria-hidden="true"><svg><use href="#warning"/></svg></span>
+            <strong id="kpi-alerts">0</strong>
+            <span>Alerts</span>
+          </button>
+          <button class="adm-kpi-card" type="button" data-jump-view="requests">
+            <span class="adm-kpi-icon is-muted" aria-hidden="true"><svg><use href="#clipboard"/></svg></span>
+            <strong id="kpi-requests">0</strong>
+            <span>Requests</span>
+          </button>
+          <button class="adm-kpi-card" type="button" data-jump-view="caretakers">
+            <span class="adm-kpi-icon is-green" aria-hidden="true"><svg><use href="#wrench"/></svg></span>
+            <strong id="kpi-caretakers">0</strong>
+            <span>Caretakers</span>
+          </button>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h2>Cooler status</h2>
+            <span class="adm-muted" id="ov-cooler-total">0 total</span>
+          </div>
+          <div class="adm-status-bar" aria-label="Cooler status distribution">
+            <span class="adm-bar-seg is-green" id="bar-working" style="width:0%"></span>
+            <span class="adm-bar-seg is-amber" id="bar-maintenance" style="width:0%"></span>
+            <span class="adm-bar-seg is-red" id="bar-out" style="width:0%"></span>
+            <span class="adm-bar-seg is-grey" id="bar-unknown" style="width:0%"></span>
+          </div>
+          <div class="adm-status-legend">
+            <div class="adm-legend-item"><span><i class="adm-dot is-green"></i>Working</span><strong id="leg-working">0</strong></div>
+            <div class="adm-legend-item"><span><i class="adm-dot is-amber"></i>Maintenance</span><strong id="leg-maintenance">0</strong></div>
+            <div class="adm-legend-item"><span><i class="adm-dot is-red"></i>Out of service</span><strong id="leg-out">0</strong></div>
+            <div class="adm-legend-item"><span><i class="adm-dot is-grey"></i>Unknown</span><strong id="leg-unknown">0</strong></div>
+          </div>
+        </div>
+
+        <div class="adm-two-col">
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h2>Requests</h2>
+              <button class="adm-jump-btn" type="button" data-jump-view="requests" aria-label="Open all requests"><svg aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+            </div>
+            <div id="ov-requests-body" class="adm-card-body"></div>
+          </div>
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h2>Caretakers</h2>
+              <button class="adm-jump-btn" type="button" data-jump-view="caretakers" aria-label="Open all caretakers"><svg aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+            </div>
+            <div id="ov-caretakers-body" class="adm-card-body"></div>
+          </div>
+        </div>
+
+        <button class="adm-card adm-credibility-banner" type="button" data-jump-view="students">
+          <span class="adm-shield-badge" aria-hidden="true"><svg><use href="#shield"/></svg></span>
+          <span class="adm-banner-copy">
+            <strong>Student credibility</strong>
+            <small>Trust scores &amp; report history</small>
+          </span>
+          <svg class="adm-banner-chevron" aria-hidden="true"><use href="#chevron"/></svg>
+        </button>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h2>Recent activity</h2>
+            <button class="adm-link-btn" type="button" data-jump-view="audit">View all</button>
+          </div>
+          <ul class="adm-activity-list" id="ov-activity-list"></ul>
+        </div>
+      </section>
+
+      <!-- Campus map -->
+      <section class="adm-view" id="view-map" aria-labelledby="adm-map-title" hidden>
+        <div class="adm-page-head">
+          <h1 id="adm-map-title">Campus map</h1>
+          <a class="adm-btn-outline" href="/#explore" target="_blank" rel="noopener noreferrer">Open full view ↗</a>
+        </div>
+        <div class="adm-card adm-map-frame-card">
+          <iframe class="adm-map-iframe" id="adm-map-iframe" title="Interactive LPU Campus Water Cooler Map" data-src="/?embed=1#explore"></iframe>
+        </div>
+      </section>
+
+      <!-- Coolers management -->
+      <section class="adm-view" id="view-coolers" aria-labelledby="adm-coolers-title" hidden>
+        <div class="adm-page-head">
+          <h1 id="adm-coolers-title">Coolers</h1>
+          <div class="adm-head-actions">
+            <input class="adm-search" id="adm-cooler-search" type="search" placeholder="Search coolers…" aria-label="Search coolers">
+            <button class="adm-btn-primary" id="adm-add-cooler-btn" type="button"><svg aria-hidden="true"><use href="#plus"/></svg><span>Add cooler</span></button>
+          </div>
+        </div>
+
+        <form class="adm-card adm-inline-form" id="adm-cooler-form" hidden>
+          <div class="adm-card-head"><h2 id="adm-cooler-form-title">Add water cooler</h2></div>
+          <input type="hidden" name="id">
+          <div class="adm-form-grid">
+            <label class="adm-field">Name<input name="name" required maxlength="80" placeholder="e.g. Block 34 · Floor 3"></label>
+            <label class="adm-field">Area
+              <select name="area" required>
+                <option value="Academic">Academic</option>
+                <option value="Hostels">Hostels</option>
+                <option value="Sports">Sports</option>
+                <option value="Common areas">Common areas</option>
+              </select>
+            </label>
+            <label class="adm-field">Coord X (-676..676)<input name="x" type="number" step="any" min="-676" max="676" required></label>
+            <label class="adm-field">Coord Z (-800..800)<input name="z" type="number" step="any" min="-800" max="800" required></label>
+          </div>
+          <label class="adm-field">Location notes<input name="notes" maxlength="240" placeholder="Floor or nearby landmark"></label>
+          <label class="adm-check"><input name="verified" type="checkbox"> Directory verified location</label>
+          <div class="adm-form-actions">
+            <button class="adm-btn-primary" type="submit">Save cooler</button>
+            <button class="adm-btn-outline" id="adm-cancel-cooler" type="button">Cancel</button>
+          </div>
+        </form>
+
+        <div class="adm-card">
+          <div tabindex="0" role="region" aria-label="Campus water coolers table" class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th scope="col">Cooler</th>
+                  <th scope="col">Area</th>
+                  <th scope="col">Coordinates</th>
+                  <th scope="col">Live status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adm-coolers-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Requests management -->
+      <section class="adm-view" id="view-requests" aria-labelledby="adm-requests-title" hidden>
+        <div class="adm-page-head">
+          <h1 id="adm-requests-title">Requests</h1>
+          <div class="adm-filter-pills" id="adm-req-filters">
+            <button class="adm-pill is-active" type="button" data-req-filter="all">All</button>
+            <button class="adm-pill" type="button" data-req-filter="pending">Pending</button>
+            <button class="adm-pill" type="button" data-req-filter="in-progress">In progress</button>
+            <button class="adm-pill" type="button" data-req-filter="resolved">Resolved</button>
+          </div>
+        </div>
+        <div class="adm-requests-list" id="adm-requests-list"></div>
+      </section>
+
+      <!-- Caretakers management -->
+      <section class="adm-view" id="view-caretakers" aria-labelledby="adm-caretakers-title" hidden>
+        <div class="adm-page-head">
+          <h1 id="adm-caretakers-title">Caretakers</h1>
+          <button class="adm-btn-primary" id="adm-add-caretaker-btn" type="button"><svg aria-hidden="true"><use href="#plus"/></svg><span>Add caretaker</span></button>
+        </div>
+
+        <form class="adm-card adm-inline-form" id="adm-caretaker-form" hidden>
+          <div class="adm-card-head"><h2>Create caretaker account</h2></div>
+          <div class="adm-form-grid">
+            <label class="adm-field">Caretaker ID<input name="identifier" required maxlength="24" placeholder="e.g. CT-LIBR-05"></label>
+            <label class="adm-field">Full name<input name="displayName" required maxlength="60" placeholder="Caretaker name"></label>
+            <label class="adm-field">Campus zone<input name="zone" required maxlength="60" placeholder="e.g. Central Library"></label>
+            <label class="adm-field">Password<input name="password" type="password" minlength="6" maxlength="128" required placeholder="Min 6 characters"></label>
+          </div>
+          <div class="adm-form-actions">
+            <button class="adm-btn-primary" type="submit">Create caretaker</button>
+            <button class="adm-btn-outline" id="adm-cancel-caretaker" type="button">Cancel</button>
+          </div>
+        </form>
+
+        <div class="adm-card">
+          <div tabindex="0" role="region" aria-label="Caretaker accounts table" class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Zone</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adm-caretakers-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Students & Credibility -->
+      <section class="adm-view" id="view-students" aria-labelledby="adm-students-title" hidden>
+        <div class="adm-page-head">
+          <h1 id="adm-students-title">Students &amp; credibility</h1>
+          <span class="adm-head-sub" id="adm-students-count">0 registered</span>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head"><h2>Registered student accounts</h2></div>
+          <div tabindex="0" role="region" aria-label="Student accounts table" class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th scope="col">Reg. No</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Trust score</th>
+                  <th scope="col">Reports</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adm-students-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head"><h2>Student credibility review</h2></div>
+          <p class="adm-muted" id="adm-cred-status" role="status"></p>
+          <form class="adm-cred-form" id="adm-cred-form">
+            <div class="adm-form-grid">
+              <label class="adm-field">Review action
+                <select name="action">
+                  <option value="correction">Correct a trust score</option>
+                  <option value="deliberateFalseReport">Confirm deliberate false report</option>
+                  <option value="reportSpamming">Confirm report spamming</option>
+                </select>
+              </label>
+              <label class="adm-field" data-cred-account>Student account<select name="student"></select></label>
+              <label class="adm-field" data-cred-report hidden>Student report<select name="report" disabled></select></label>
+              <label class="adm-field" data-cred-account>Score (0–100)<input name="score" type="number" min="0" max="100" step="1" required></label>
+            </div>
+            <p class="adm-cred-evidence" id="adm-cred-evidence" hidden></p>
+            <label class="adm-field">Reason<textarea name="note" rows="2" maxlength="500" required placeholder="Explain the score adjustment or misuse finding"></textarea></label>
+            <div class="adm-form-actions"><button class="adm-btn-primary" type="submit">Save review</button></div>
+            <ul class="adm-activity-list" id="adm-cred-history" aria-label="Adjustment history"></ul>
+          </form>
+        </div>
+      </section>
+
+      <!-- Feedback moderation -->
+      <section class="adm-view" id="view-feedback" aria-labelledby="adm-feedback-title" hidden>
+        <div class="adm-page-head">
+          <h1 id="adm-feedback-title">Feedback</h1>
+          <span class="adm-head-sub" id="adm-feedback-count">0 entries</span>
+        </div>
+        <div class="adm-card">
+          <div tabindex="0" role="region" aria-label="Submitted feedback table" class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th scope="col">Author</th>
+                  <th scope="col">Category / Rating</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Submitted</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adm-feedback-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audit logs -->
+      <section class="adm-view" id="view-audit" aria-labelledby="adm-audit-title" hidden>
+        <div class="adm-page-head">
+          <h1 id="adm-audit-title">Audit logs</h1>
+          <input class="adm-search" id="adm-audit-search" type="search" placeholder="Filter activity…" aria-label="Filter audit logs">
+        </div>
+        <div class="adm-card">
+          <ul class="adm-activity-list" id="adm-audit-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="adm-footer">
+    <span>LPU Refill · Admin Console</span>
+    <span>v1.0</span>
+  </footer>
+</div>
+</body>
+</html>

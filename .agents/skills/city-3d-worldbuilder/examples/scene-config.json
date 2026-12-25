@@ -1,0 +1,38 @@
+{
+  "name": "Illustrative Mini City",
+  "style": "clean-stylized-city-builder",
+  "worldUnits": "meters",
+  "axisConvention": "threejs-y-up",
+  "seed": 42,
+  "world": {
+    "blocksX": 6,
+    "blocksZ": 6,
+    "blockSpacing": 22,
+    "roadWidth": 5,
+    "buildingMinHeight": 7,
+    "buildingMaxHeight": 36,
+    "treeDensity": 0.28
+  },
+  "visual": {
+    "palette": {
+      "facades": ["#d6d3c8", "#b2c4bd", "#d6b9a7", "#a9b9cb"],
+      "road": "#59636c",
+      "grass": "#7faf75",
+      "roof": "#727f85"
+    },
+    "lightingPreset": "golden-hour",
+    "sun": {"position": [110, 70, 90], "intensity": 2.4},
+    "hemisphereIntensity": 1.1,
+    "shadowMapSize": 2048,
+    "toneMappingExposure": 1.0
+  },
+  "camera": {
+    "type": "perspective",
+    "position": [110, 105, 110],
+    "target": [0, 0, 0],
+    "fov": 38,
+    "minDistance": 18,
+    "maxDistance": 320
+  },
+  "quality": {"desktopPixelRatioCap": 2, "mobilePixelRatioCap": 1.5}
+}

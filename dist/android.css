@@ -1,0 +1,341 @@
+.android-app {
+  --app-background: #edf0fa;
+  --app-surface: #fbfcff;
+  --app-outline: #cfd5e6;
+  --app-nav-room: 62px;
+  --app-map-tint: 12 18 34;
+  --app-map-opacity: .84;
+  --app-map-blur: none;
+  --app-map-offset: 292px;
+  --app-map-edge: #404961;
+  --app-map-ink: #f1f4ff;
+  --app-map-highlight: rgb(73 83 155 / .68);
+  --app-accent: #828cff;
+  --app-accent-bg: #545fdf;
+  --app-width: 560px;
+}
+
+.android-app[data-theme="dark"] {
+  --app-background: #11141d;
+  --app-surface: #171b25;
+  --app-outline: #333a4b;
+}
+
+.android-app[data-theme="light"] {
+  --app-map-tint: 255 255 255;
+  --app-map-opacity: .94;
+  --app-map-edge: #bac7d9;
+  --app-map-ink: #192743;
+  --app-map-highlight: rgb(219 231 255 / .88);
+}
+
+.android-app.android-native { --app-nav-room: 0px; }
+.android-app[data-access-role="guest"] .viewport .switch,
+.android-app[data-access-role="guest"] .android-bottom-nav a[href="#about"] { display: none; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .android-app {
+    --app-map-opacity: .62;
+    --app-map-blur: blur(12px) saturate(135%);
+  }
+  .android-app[data-theme="light"] { --app-map-opacity: .78; }
+}
+.android-app body { background: var(--app-background); }
+.android-app body::before { display: none; }
+.android-app .topbar {
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-outline);
+}
+.android-app .nav-shell {
+  height: 53px;
+  width: min(calc(100% - 24px), var(--app-width));
+}
+.android-app .nav-shell nav,
+.android-app #preview-banner,
+.android-app .page-footer,
+.android-app [hidden] { display: none !important; }
+.android-app .nav-actions { margin-left: auto; }
+.android-app #account-button { min-height: 44px; padding-inline: 8px; font-size: 12px; }
+.android-app #account-button[aria-expanded] { display: grid; place-items: center; padding: 0; }
+.android-app #account-dialog { max-height: calc(100dvh - 24px); overflow: auto; }
+.android-app .brand {
+  gap: 8px;
+  font-size: 15px;
+  letter-spacing: -.02em;
+}
+.android-app .brand small { font-size: 8px; letter-spacing: .035em; }
+.android-app .brand-icon { width: 33px; height: 33px; border-radius: 12px; }
+.android-app #theme-toggle {
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+.android-app main.shell,
+.android-app .locations-open main.shell {
+  width: min(calc(100% - 24px), var(--app-width));
+  margin-inline: auto;
+  padding-bottom: calc(var(--app-nav-room) + 10px);
+}
+.android-app .intro.hero-banner {
+  display: grid;
+  grid-template-columns: .96fr 1.04fr;
+  margin: 8px 0;
+  padding: 0;
+  min-height: 154px;
+  aspect-ratio: auto;
+  border: 1px solid #343b50;
+  border-radius: 16px;
+  background-color: #10131d;
+  box-shadow: none;
+}
+.android-app .hero-copy {
+  width: auto;
+  max-width: none;
+  padding: 11px 0 11px 11px;
+  align-self: center;
+}
+.android-app .hero-eyebrow {
+  gap: 4px;
+  margin: 0 0 7px;
+  font-size: 10px;
+  letter-spacing: .045em;
+}
+.android-app .hero-eyebrow svg { width: 12px; height: 12px; }
+.android-app .hero-title {
+  font-size: clamp(20px, 6.15vw, 29px);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+  margin: 0;
+}
+.android-app .hero-highlight { color: #848aff; }
+.android-app .hero-subtitle { display: none; }
+.android-app .hero-cta {
+  min-height: 42px;
+  margin-top: 10px;
+  padding: 7px 8px;
+  border-radius: 12px;
+  gap: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+  background: var(--app-accent-bg);
+  box-shadow: none;
+}
+.android-app .hero-cta svg { width: 13px; height: 13px; }
+.android-app .hero-stage {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+  align-self: stretch;
+  justify-self: stretch;
+  mask-image: none;
+}
+.android-app .hero-video,
+.android-app .hero-video-canvas {
+  object-fit: contain;
+  object-position: right bottom;
+}
+.android-app .hero-motion-btn {
+  top: 4px;
+  right: 5px;
+  width: 31px;
+  height: 31px;
+  opacity: .85;
+}
+.android-app .campus-subnav {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 3px;
+  gap: 3px;
+  margin: 0 0 8px;
+  border-radius: 12px;
+  border-color: var(--app-outline);
+  background: var(--app-surface);
+  box-shadow: none;
+}
+.android-app .subnav-tab {
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 2px;
+  gap: 5px;
+  justify-content: center;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.android-app .subnav-tab svg { width: 13px; height: 13px; flex: none; }
+.android-app .map-card {
+  border: 1px solid var(--app-outline);
+  border-radius: 16px;
+  background: var(--app-surface);
+  box-shadow: none;
+}
+.android-app .map-card > .card-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+  padding: 0;
+}
+.android-app .viewport {
+  height: clamp(350px, calc(100dvh - var(--app-map-offset) - var(--app-nav-room)), 670px);
+  border-radius: 15px 15px 0 0;
+}
+.android-app .map-tag,
+.android-app .android-map-area,
+.android-app .weather-hud,
+.android-app .compass,
+.android-app .map-tools,
+.android-app .viewport .switch,
+.android-app .map-route-actions button,
+.android-app .map-tools #orbit-button,
+.android-app .map-tools #lighting-preset {
+  color: var(--app-map-ink);
+  border: 1px solid var(--app-map-edge);
+  background: rgb(var(--app-map-tint) / var(--app-map-opacity));
+  -webkit-backdrop-filter: var(--app-map-blur);
+  backdrop-filter: var(--app-map-blur);
+  box-shadow: 0 2px 8px #0a0f2740;
+}
+.android-app .map-tag { left: 7px; top: 7px; padding: 5px 7px; font-size: 10px; }
+.android-app .android-map-area {
+  position: absolute;
+  z-index: 4;
+  top: 39px;
+  left: 7px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  pointer-events: none;
+}
+.android-app .weather-hud {
+  top: 7px;
+  right: 48px;
+  padding: 4px 6px;
+  gap: 4px;
+  min-height: 39px;
+}
+.android-app .weather-icon { font-size: 13px; }
+.android-app .weather-metrics strong { font-size: 11px; }
+.android-app .weather-metrics small { font-size: 9px; }
+.android-app .weather-meta { display: grid; }
+.android-app #weather-cond { display: none; }
+.android-app .weather-badge { font-size: 8px; padding-inline: 3px; }
+.android-app .compass { top: 7px; right: 7px; width: 36px; height: 39px; }
+.android-app .map-head-actions { display: contents; }
+.android-app .map-route-actions {
+  position: absolute;
+  bottom: 8px;
+  left: 7px;
+  z-index: 5;
+  gap: 4px;
+}
+.android-app .map-route-actions button {
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 5px 7px;
+  font-size: 11px;
+  gap: 3px;
+}
+.android-app .map-route-actions svg { width: 13px; height: 13px; }
+.android-app .viewport .switch {
+  position: absolute;
+  z-index: 5;
+  right: 7px;
+  bottom: 145px;
+  padding: 3px;
+  border-radius: 10px;
+}
+.android-app .viewport .switch button { min-width: 33px; min-height: 36px; color: inherit; font-size: 11px; }
+.android-app .viewport .switch button.active { background: var(--app-accent-bg); color: white; }
+.android-app .map-tools { right: 7px; bottom: 8px; border-radius: 12px; }
+.android-app .map-tools button {
+  width: 40px;
+  height: 43px;
+  color: inherit;
+  background: transparent;
+  border-color: var(--app-map-edge);
+}
+.android-app .map-tools button:hover,
+.android-app .map-tools button[aria-pressed="true"] { background: var(--app-map-highlight); }
+.android-app .map-tools #orbit-button,
+.android-app .map-tools #lighting-preset {
+  width: 36px;
+  height: 37px;
+  border: 1px solid var(--app-map-edge);
+  border-radius: 9px;
+}
+.android-app .android-extra-map-tools {
+  position: absolute;
+  z-index: 4;
+  top: 51px;
+  right: 7px;
+  display: grid;
+  flex-direction: initial;
+  bottom: auto;
+  gap: 4px;
+  overflow: visible;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.android-app .map-popup {
+  z-index: 7;
+  bottom: 59px;
+  left: 7px;
+  width: min(330px, calc(100% - 52px));
+  max-height: calc(100% - 128px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.android-app #map-hint { z-index: 7; }
+.android-app .map-footer { padding: 4px 8px; font-size: 9px; min-height: 22px; gap: 4px; }
+.android-app .map-footer #map-help { white-space: normal; }
+.android-app .page-panel { scroll-margin-top: 61px; padding: 14px; }
+.android-app #explore { scroll-margin-top: 59px; }
+.android-app .android-bottom-nav {
+  position: fixed;
+  z-index: 19;
+  inset: auto 0 0;
+  min-height: var(--app-nav-room);
+  display: flex;
+  justify-content: center;
+  background: #10131d;
+  border-top: 1px solid #343b50;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.android-app .android-bottom-nav a {
+  color: #e2e8fa;
+  text-decoration: none;
+  flex: 1 1 0;
+  max-width: 180px;
+  font-size: 11px;
+  font-weight: 650;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+}
+.android-app .android-bottom-nav svg {
+  box-sizing: content-box;
+  width: 17px;
+  height: 17px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  color: inherit;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.android-app .android-bottom-nav [aria-current="page"] { color: #939dff; }
+.android-app .android-bottom-nav [aria-current="page"] svg { background: #2c325a; }
+@media (max-width: 349px) {
+  .android-app .weather-hud { right: 43px; }
+  .android-app .weather-hud .weather-meta { display: none; }
+  .android-app .hero-cta { font-size: 10px; }
+}
